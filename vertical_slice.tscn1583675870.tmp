@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dey7te80wpf2t"]
+
+[ext_resource type="PackedScene" uid="uid://bx4l33myq5ck3" path="res://player.tscn" id="1_w8acx"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1vivr"]
+distance = -112.0
+
+[node name="Vertical Slice" type="Node2D" unique_id=2121163870]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=622554717]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1521841066]
+shape = SubResource("WorldBoundaryShape2D_1vivr")
+
+[node name="Player" parent="." unique_id=2130788109 instance=ExtResource("1_w8acx")]
+position = Vector2(8, -45)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=323486393]
+position = Vector2(8, -45)

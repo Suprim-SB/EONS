@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bx4l33myq5ck3"]
+
+[ext_resource type="Script" uid="uid://dlq5nqy6bhted" path="res://scripts/player.gd" id="1_qm0ti"]
+[ext_resource type="Texture2D" uid="uid://dfsqou87bms1y" path="res://assets/Placeholder art.png" id="2_fhbv5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqap4"]
+atlas = ExtResource("2_fhbv5")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vrlf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqap4")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1vivr"]
+radius = 31.0
+height = 84.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v5gy4"]
+radius = 7.7227325
+height = 52.79039
+
+[node name="Player" type="CharacterBody2D" unique_id=2130788109]
+script = ExtResource("1_qm0ti")
+
+[node name="CharacterModel" type="AnimatedSprite2D" parent="." unique_id=703750526]
+position = Vector2(49.500004, -38.5)
+scale = Vector2(4.5625, 4.5624995)
+sprite_frames = SubResource("SpriteFrames_8vrlf")
+
+[node name="CharacterHitbox" type="CollisionShape2D" parent="." unique_id=1148906946]
+position = Vector2(44, -40)
+shape = SubResource("CapsuleShape2D_1vivr")
+debug_color = Color(1, 0, 1, 0.41960785)
+
+[node name="AttackHitbox" type="Area2D" parent="." unique_id=276671650]
+visible = false
+
+[node name="thehitbox" type="CollisionShape2D" parent="AttackHitbox" unique_id=761261227]
+position = Vector2(90.00001, -30)
+rotation = 1.1205014
+shape = SubResource("CapsuleShape2D_v5gy4")
+
+[node name="ColorRect" type="ColorRect" parent="AttackHitbox" unique_id=1008445909]
+offset_left = 63.999985
+offset_top = -28.0
+offset_right = 114.15963
+offset_bottom = -10.777519
+rotation = -0.39793506
+color = Color(1, 1, 0, 1)
